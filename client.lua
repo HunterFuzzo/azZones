@@ -36,16 +36,13 @@ Citizen.CreateThread(function()
 
                 if zone.type == "safe" then
                     sleep = 0
-                    -- Désactive le tir AMICAL (Joueur contre Joueur)
                     NetworkSetFriendlyFireOption(false)
                     SetCanAttackFriendly(playerPed, false, false)
 
-                    -- Empêche les collisions de balles entre joueurs
                     local players = GetActivePlayers()
                     for i = 1, #players do
                         local targetPlayer = GetPlayerPed(players[i])
                         if targetPlayer ~= playerPed then
-                            -- Les balles et le joueur passent à travers les autres joueurs
                             SetEntityNoCollisionEntity(playerPed, targetPlayer, true)
                         end
                     end
@@ -58,7 +55,6 @@ Citizen.CreateThread(function()
             local color = (currentZoneType == "safe" and 27 or 18)
             exports['az_notify']:ShowNotification('You are leaving the ' .. (currentZoneType or "Zone"), color)
             
-            -- RESET
             NetworkSetFriendlyFireOption(true)
             SetCanAttackFriendly(playerPed, true, false)
 
@@ -75,7 +71,7 @@ Citizen.CreateThread(function()
 
             inZone = false
             currentZoneType = nil
-        end
+        ends
 
         Citizen.Wait(sleep)
     end
