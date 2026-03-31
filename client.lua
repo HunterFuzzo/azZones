@@ -30,6 +30,13 @@ Citizen.CreateThread(function()
                 if not inZone or currentZoneType ~= zone.type then
                     inZone = true
                     currentZoneType = zone.type
+                    
+                    -- On informe le HUD si c'est une RedZone
+                    SendNUIMessage({
+                        action = "setRedZone",
+                        active = (zone.type == "red")
+                    })
+
                     local color = (zone.type == "safe" and 18 or 27)
                     exports['az_notify']:ShowNotification('You are entering a ' .. zone.name, color)
                 end
@@ -52,6 +59,11 @@ Citizen.CreateThread(function()
         end
 
         if not foundZone and inZone then
+            SendNUIMessage({
+                action = "setRedZone",
+                active = false
+            })
+
             local color = (currentZoneType == "safe" and 27 or 18)
             exports['az_notify']:ShowNotification('You are leaving the ' .. (currentZoneType or "Zone"), color)
             
@@ -71,7 +83,7 @@ Citizen.CreateThread(function()
 
             inZone = false
             currentZoneType = nil
-        ends
+        end
 
         Citizen.Wait(sleep)
     end
